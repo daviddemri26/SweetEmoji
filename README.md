@@ -2,7 +2,7 @@
 
 A native emoji picker for macOS 26 and later. Press **⌃E**, search in English or French, and hit **Return** to insert an emoji at the cursor. SweetEmoji works offline and keeps your 20 most recent emoji on your Mac.
 
-**[Download SweetEmoji for Mac](https://github.com/daviddemri26/SweetEmoji/releases/download/v1.0.0/SweetEmoji-1.0.0.dmg)** · [Release notes](https://github.com/daviddemri26/SweetEmoji/releases/latest)
+**[Download SweetEmoji for Mac](https://github.com/daviddemri26/SweetEmoji/releases/download/v1.0.0/SweetEmoji-1.0.0.dmg)** · [Website](https://daviddemri26.github.io/SweetEmoji/) · [Release notes](https://github.com/daviddemri26/SweetEmoji/releases/latest)
 
 <p align="center">
   <img src="docs/sweetemoji.png" width="464" alt="SweetEmoji in dark mode with two rows of recent emoji, a search field and category shortcuts">

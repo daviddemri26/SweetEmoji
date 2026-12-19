@@ -1,0 +1,138 @@
+:root {
+  --paper: #fcfbf7;
+  --ink: #1f2033;
+  --copy: #50505f;
+  --gold: #ffcf30;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body {
+  width: min(88%, 1120px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+header, footer, .brand, nav, a { display: flex; align-items: center; }
+header, footer { justify-content: space-between; gap: 1rem; }
+header { padding: clamp(1.25rem, 4vh, 3rem) 0; }
+.brand {
+  gap: .45rem;
+  font: 700 1.42rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+a, summary { color: inherit; font-weight: 550; text-decoration: none; cursor: pointer; }
+header a { gap: .4rem; padding-block: .7rem; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #3866e5; outline-offset: 5px; border-radius: .2rem; }
+main {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: 3%;
+  flex: 1;
+  padding: 2rem 0 3rem;
+}
+section { padding-left: 1%; }
+h1 {
+  font: 750 clamp(3rem, 6.1vw, 4.85rem)/1.05 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  margin: 0;
+  letter-spacing: -.04em;
+}
+h1 span { position: relative; }
+h1 svg {
+  position: absolute;
+  left: 4%;
+  width: 87%;
+  height: .31em;
+  bottom: -.24em;
+  stroke: var(--gold);
+  stroke-width: 10;
+}
+.intro {
+  max-width: 25rem;
+  font-size: clamp(1.075rem, 1.5vw, 1.26rem);
+  line-height: 1.7;
+  color: var(--copy);
+  margin: 2.4rem 0 2rem;
+  text-wrap: pretty;
+}
+kbd {
+  font-family: inherit;
+  font-size: .78em;
+  font-weight: 550;
+  color: var(--ink);
+  background: #fff;
+  padding: .13em .45em .18em;
+  border: 1px solid #dcdad2;
+  border-bottom-width: 2px;
+  border-radius: .4em;
+  vertical-align: .07em;
+}
+.download {
+  width: fit-content;
+  gap: .64rem;
+  padding: .96rem 1.6rem;
+  background: var(--gold);
+  font-size: 1.08rem;
+  font-weight: 650;
+  border-radius: 2rem;
+  transition: background .18s;
+}
+.compatibility { font-size: .87rem; color: var(--copy); margin: 1.1rem 0 .65rem; }
+details { color: var(--copy); line-height: 1.55; max-width: 28rem; font-size: .96rem; }
+summary { width: fit-content; color: var(--ink); list-style: none; padding: .38rem 0; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  display: inline-block;
+  margin-left: .7em;
+  height: .42em;
+  width: .42em;
+  border-right: 1.7px solid;
+  border-bottom: 1.7px solid;
+  transform: translateY(-.18em) rotate(45deg);
+}
+details[open] summary::after { transform: translateY(.08em) rotate(225deg); }
+ol { padding-left: 1.4rem; margin-top: .4rem; }
+li + li { margin-top: .5rem; }
+.picker {
+  width: 100%;
+  height: auto;
+  max-width: 570px;
+  justify-self: center;
+  filter: drop-shadow(0 18px 26px rgb(38 29 12 / .12));
+}
+footer {
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid #e4e2db;
+  color: var(--copy);
+  font-size: .91rem;
+  line-height: 1.55;
+}
+nav { gap: 1.5rem; }
+@media (hover: hover) {
+  .download:hover { background: #ffbf17; }
+  header a:hover, nav a:hover, summary:hover { text-decoration: underline; text-underline-offset: .3em; }
+}
+@media (max-width: 870px) {
+  body { width: min(90%, 640px); }
+  main { display: flex; flex-direction: column; gap: 1.4rem; padding: 2.4rem 0; }
+  section { text-align: center; padding: 0; }
+  h1 { font-size: clamp(2.7rem, 10vw, 4.3rem); }
+  .intro { margin: 2rem auto 1.6rem; }
+  .download, details, summary { margin-inline: auto; }
+  details { text-align: left; }
+  .picker { width: min(108%, 520px); }
+  footer { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  .brand { font-size: 1.16rem; }
+  .brand img { width: 36px; height: 36px; }
+  header { font-size: .94rem; padding-block: 1rem; }
+  .compatibility { font-size: .8rem; line-height: 1.6; text-wrap: balance; }
+  .intro { max-width: 20rem; }
+}
