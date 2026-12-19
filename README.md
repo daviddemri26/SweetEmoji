@@ -2,19 +2,19 @@
 
 A native emoji picker for macOS 26 and later. Press **⌃E**, search in English or French, and hit **Return** to insert an emoji at the cursor. SweetEmoji works offline and keeps your 20 most recent emoji on your Mac.
 
+**[Download SweetEmoji for Mac](https://github.com/daviddemri26/SweetEmoji/releases/download/v1.0.0/SweetEmoji-1.0.0.dmg)** · [Release notes](https://github.com/daviddemri26/SweetEmoji/releases/latest)
+
 <p align="center">
   <img src="docs/sweetemoji.png" width="464" alt="SweetEmoji in dark mode with two rows of recent emoji, a search field and category shortcuts">
 </p>
 
-## Getting started
+## Install
 
-With Xcode 26 or later selected, run the following command from the repository root.
+The universal download supports Apple silicon and Intel Macs running macOS 26 or later. It is signed with Developer ID and notarized by Apple.
 
-```sh
-./Tools/build.sh
-```
-
-Open `.build/SweetEmoji.zip`, move **SweetEmoji.app** to **Applications**, and launch it. The menu bar smile lets you change the shortcut or turn off **Launch at Login**.
+1. Open the downloaded DMG and drag **SweetEmoji** to **Applications**.
+2. Eject the disk image and launch SweetEmoji from Applications.
+3. Press **Control-E** in a text field. Use the smile in the menu bar to change the shortcut or turn off **Launch at Login**.
 
 ## Using the picker
 

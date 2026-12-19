@@ -19,6 +19,12 @@ CODE_SIGN_IDENTITY="Apple Development" ./Tools/build.sh
 
 Quit SweetEmoji before replacing it in Applications. On first launch from `/Applications/SweetEmoji.app`, SweetEmoji enables **Launch at Login**.
 
+## Package a public release
+
+Set `CODE_SIGN_IDENTITY` to your Developer ID Application identity and `NOTARY_PROFILE` to the name of an existing notarytool Keychain profile. Run `./Tools/build.sh --dmg` with a network connection.
+
+This builds both architectures, strips debug symbols, signs the app with the hardened runtime and packages it with a link to Applications. The script submits the signed disk image to Apple, staples the ticket and verifies the result. Upload the versioned DMG and its SHA-256 file from `.build/` to the matching GitHub release.
+
 ## Check insertion
 
 Place the cursor between two letters in a local document. Open the picker, type `coeur` and press Return. Confirm that one heart appears between the letters. Repeat with a mouse click in a browser text field. Check scrolling, Escape and the shortcut after login.
