@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+__pycache__/
+*.xcresult/
+*.app/
+.env
+.env.*
+*.p12
+*.p8
+*.key
+*.provisionprofile
