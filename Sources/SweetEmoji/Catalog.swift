@@ -104,12 +104,12 @@ struct Catalog {
 }
 
 struct Recents {
-    private let defaults: UserDefaults
+    private let defaults: UserDefaults?
     private(set) var values: [String]
     private static let key = "recentEmoji"
 
-    init(defaults: UserDefaults = .standard) {
-        self.defaults = defaults
+    init(defaults: UserDefaults = .standard, persist: Bool = !SweetEmojiApp.isLocalTest) {
+        self.defaults = persist ? defaults : nil
         values = Array((defaults.stringArray(forKey: Self.key) ?? []).prefix(20))
     }
 
@@ -117,6 +117,6 @@ struct Recents {
         values.removeAll { $0 == emoji }
         values.insert(emoji, at: 0)
         values = Array(values.prefix(20))
-        defaults.set(values, forKey: Self.key)
+        defaults?.set(values, forKey: Self.key)
     }
 }

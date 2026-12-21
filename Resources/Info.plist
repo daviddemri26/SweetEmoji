@@ -8,13 +8,22 @@
     <key>CFBundleIdentifier</key><string>com.daviddemri.SweetEmoji</string>
     <key>CFBundleIconFile</key><string>SweetEmoji.icns</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
-    <key>CFBundleVersion</key><string>2</string>
-    <key>CFBundleShortVersionString</key><string>1.0.0</string>
+    <key>CFBundleVersion</key><string>3</string>
+    <key>CFBundleShortVersionString</key><string>1.1.0</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>SUFeedURL</key><string>https://daviddemri26.github.io/SweetEmoji/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>2xY4TpGPvnb3aszdjbCB/anycN2YHd9ccepjz/CcUPU=</string>
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>SUScheduledCheckInterval</key><integer>86400</integer>
+    <key>SUAutomaticallyUpdate</key><false/>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SURequireSignedFeed</key><true/>
+    <key>SURequireFeedBundleIdentifier</key><true/>
+    <key>SUAllowsPackageUpdates</key><false/>
 </dict>
 </plist>

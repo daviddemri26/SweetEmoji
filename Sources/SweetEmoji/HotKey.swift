@@ -40,6 +40,7 @@ final class HotKey {
 
     var displayString: String { shortcut.label }
     var isRegistered: Bool { registration != nil }
+    var onChange: (() -> Void)?
 
     init(onPress: @escaping @MainActor () -> Void) {
         self.onPress = onPress
@@ -64,7 +65,8 @@ final class HotKey {
             recorder = ShortcutRecorder { [weak self] candidate in
                 guard let self, let data = try? JSONEncoder().encode(candidate),
                       self.activate(candidate) else { return false }
-                UserDefaults.standard.set(data, forKey: Self.defaultsKey)
+                if !SweetEmojiApp.isLocalTest { UserDefaults.standard.set(data, forKey: Self.defaultsKey) }
+                self.onChange?()
                 return true
             }
         }

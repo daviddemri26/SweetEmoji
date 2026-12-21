@@ -27,7 +27,7 @@ header { padding: clamp(1.25rem, 4vh, 3rem) 0; }
 a, summary { color: inherit; font-weight: 550; text-decoration: none; cursor: pointer; }
 header a { gap: .4rem; padding-block: .7rem; }
 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-a:focus-visible, summary:focus-visible { outline: 3px solid #3866e5; outline-offset: 5px; border-radius: .2rem; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #3866e5; outline-offset: 5px; border-radius: .2rem; }
 main {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
@@ -72,6 +72,29 @@ kbd {
   border-radius: .4em;
   vertical-align: .07em;
 }
+.actions { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; }
+button {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
+  padding: .7rem 0;
+  cursor: pointer;
+}
+#demo {
+  width: min(92vw, 75dvh, 600px);
+  padding: 0;
+  border: 0;
+  border-radius: 1.4rem;
+  background: var(--paper);
+}
+#demo::backdrop { background: rgb(31 32 51 / .48); }
+#demo button { margin: .45rem .6rem 0 auto; justify-content: center; width: 2rem; height: 2rem; font-size: 1.5rem; }
+#demo img { display: block; width: 100%; height: auto; }
 .download {
   width: fit-content;
   gap: .64rem;
@@ -116,7 +139,7 @@ footer {
 nav { gap: 1.5rem; }
 @media (hover: hover) {
   .download:hover { background: #ffbf17; }
-  header a:hover, nav a:hover, summary:hover { text-decoration: underline; text-underline-offset: .3em; }
+  header a:hover, nav a:hover, summary:hover, .actions button:hover { text-decoration: underline; text-underline-offset: .3em; }
 }
 @media (max-width: 870px) {
   body { width: min(90%, 640px); }
@@ -124,7 +147,8 @@ nav { gap: 1.5rem; }
   section { text-align: center; padding: 0; }
   h1 { font-size: clamp(2.7rem, 10vw, 4.3rem); }
   .intro { margin: 2rem auto 1.6rem; }
-  .download, details, summary { margin-inline: auto; }
+  .actions { justify-content: center; }
+  details, summary { margin-inline: auto; }
   details { text-align: left; }
   .picker { width: min(108%, 520px); }
   footer { flex-direction: column; text-align: center; }

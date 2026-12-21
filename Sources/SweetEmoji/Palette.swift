@@ -149,7 +149,6 @@ final class Palette: NSPanel, NSSearchFieldDelegate {
         activeCategory = id
         for button in categories {
             button.chosen = button.tag == id
-            button.contentTintColor = button.chosen ? .controlAccentColor : .secondaryLabelColor
         }
     }
 
@@ -176,7 +175,18 @@ final class Palette: NSPanel, NSSearchFieldDelegate {
             setFrameOrigin(NSPoint(x: floor(area.midX - frame.width / 2), y: floor(area.midY - frame.height / 2)))
         }
         prepareForDisplay(canPost: insertion.canPost, hasTarget: hasTarget)
+        // Animate the glass and shadow together without delaying keyboard focus or insertion.
+        animationBehavior = .none
+        if !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = 0
+            fade.toValue = 1
+            fade.duration = 0.18
+            fade.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            contentView?.layer?.add(fade, forKey: "appear")
+        }
         makeKeyAndOrderFront(nil)
+        animationBehavior = .utilityWindow
         makeFirstResponder(search)
         outsideClick = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) {
             [weak self] _ in self?.dismiss()
@@ -185,6 +195,7 @@ final class Palette: NSPanel, NSSearchFieldDelegate {
 
     func prepareForDisplay(canPost: Bool, hasTarget: Bool = true) {
         search.stringValue = ""
+        for button in categories { button.resetHover() }
         copyMode = !canPost || !hasTarget
         copyHint.isHidden = !copyMode
         enable.isHidden = canPost

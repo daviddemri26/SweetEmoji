@@ -34,6 +34,79 @@ struct PaletteTests {
         let LSUIElement: Bool
     }
 
+    @Test func rapidReopenKeepsSearchReady() throws {
+        _ = NSApplication.shared
+        let catalog = Catalog(entries: [Entry(emoji: "🍒", name: "cherries", keywords: [], category: 3)])
+        let panel = Palette(catalog: catalog, insertion: Insertion())
+        panel.alphaValue = 0
+        panel.ignoresMouseEvents = true
+        defer { panel.dismiss() }
+        let host = try #require(panel.contentView)
+        let search = try #require(panel.initialFirstResponder as? NSSearchField)
+        for _ in 0..<3 {
+            panel.toggle()
+            #expect(panel.isVisible)
+            #expect(panel.animationBehavior == .utilityWindow)
+            #expect(search.currentEditor() != nil)
+            let fade = host.layer?.animation(forKey: "appear") as? CABasicAnimation
+            if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+                #expect(fade == nil)
+            } else {
+                #expect(fade?.keyPath == "opacity")
+                #expect(host.layer?.opacity == 1)
+            }
+            panel.toggle()
+            #expect(!panel.isVisible)
+        }
+    }
+
+    @Test func hoverAndCategoryFadesResetOnReuse() throws {
+        _ = NSApplication.shared
+        let window = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 100, height: 50),
+                             styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        window.alphaValue = 0
+        window.ignoresMouseEvents = true
+        window.animationBehavior = .none
+        defer { window.orderOut(nil) }
+        let item = GlyphItem()
+        let category = PaletteButton(frame: NSRect(x: 50, y: 0, width: 44, height: 40))
+        category.isCategory = true
+        window.contentView?.addSubview(item.view)
+        window.contentView?.addSubview(category)
+        window.orderBack(nil)
+
+        func event(_ type: NSEvent.EventType) throws -> NSEvent {
+            try #require(NSEvent.enterExitEvent(with: type, location: .zero, modifierFlags: [], timestamp: 0,
+                                                windowNumber: window.windowNumber, context: nil,
+                                                eventNumber: 0, trackingNumber: 0, userData: nil))
+        }
+        let animate = !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        func hasFade(_ button: PaletteButton) -> Bool {
+            (button.layer?.animation(forKey: kCATransition) as? CATransition)?.type == .fade
+        }
+        func expectResponsive(_ button: PaletteButton) {
+            #expect(hasFade(button) == animate)
+            #expect(button.isEnabled)
+            let center = NSPoint(x: button.frame.midX, y: button.frame.midY)
+            #expect(window.contentView?.hitTest(center) === button)
+        }
+        for button in [item.button, category] {
+            button.mouseEntered(with: try event(.mouseEntered))
+            expectResponsive(button)
+            button.layer?.removeAnimation(forKey: kCATransition)
+            button.mouseExited(with: try event(.mouseExited))
+            expectResponsive(button)
+        }
+        item.configure(Entry(emoji: "🍒", name: "cherries", keywords: [], category: 3), selected: false)
+        #expect(!hasFade(item.button))
+        category.chosen = true
+        #expect(category.contentTintColor == .controlAccentColor)
+        expectResponsive(category)
+        category.chosen = false
+        #expect(category.contentTintColor == .secondaryLabelColor)
+        expectResponsive(category)
+    }
+
     @Test func nativeLayoutSearchAndNavigation() throws {
         _ = NSApplication.shared
         let catalog = try Catalog.load()

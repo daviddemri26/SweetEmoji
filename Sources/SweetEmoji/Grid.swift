@@ -33,13 +33,21 @@ struct GridPosition: Equatable {
 @MainActor
 final class PaletteButton: NSButton {
     var chosen = false {
-        didSet { if chosen != oldValue { needsDisplay = true } }
+        didSet {
+            guard chosen != oldValue else { return }
+            if isCategory {
+                fadeHighlight(duration: 0.30)
+                contentTintColor = chosen ? .controlAccentColor : .secondaryLabelColor
+            }
+            needsDisplay = true
+        }
     }
-    private var hovered = false { didSet { if oldValue != hovered { needsDisplay = true } } }
+    private var hovered = false
     var isCategory = false
 
     override init(frame: NSRect) {
         super.init(frame: frame)
+        wantsLayer = true
         isBordered = false
         setButtonType(.momentaryChange)
         focusRingType = .none
@@ -52,16 +60,41 @@ final class PaletteButton: NSButton {
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
-        hovered = false
+        resetHover()
     }
 
-    override func mouseEntered(with event: NSEvent) { hovered = true }
-    override func mouseExited(with event: NSEvent) { hovered = false }
+    func resetHover() {
+        layer?.removeAnimation(forKey: kCATransition)
+        if hovered {
+            hovered = false
+            needsDisplay = true
+        }
+    }
+
+    override func mouseEntered(with event: NSEvent) { setHovered(isEnabled) }
+    override func mouseExited(with event: NSEvent) { setHovered(false) }
+
+    private func setHovered(_ value: Bool) {
+        guard hovered != value else { return }
+        hovered = value
+        fadeHighlight(duration: 0.24, timing: value ? .easeOut : .easeInEaseOut)
+        needsDisplay = true
+    }
+
+    private func fadeHighlight(duration: TimeInterval, timing: CAMediaTimingFunctionName = .easeInEaseOut) {
+        guard window?.isVisible == true, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
+        let fade = CATransition()
+        fade.type = .fade
+        fade.duration = duration
+        fade.timingFunction = CAMediaTimingFunction(name: timing)
+        layer?.add(fade, forKey: kCATransition)
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         if chosen || hovered || isHighlighted {
             let color = chosen ? NSColor.controlAccentColor : NSColor.labelColor
-            color.withAlphaComponent(chosen ? 0.24 : 0.1).setFill()
+            let opacity: CGFloat = chosen ? (hovered ? 0.30 : 0.24) : 0.10
+            color.withAlphaComponent(opacity).setFill()
             let side = min(bounds.width, bounds.height) - 2
             let box = NSRect(x: (bounds.width - side) / 2, y: (bounds.height - side) / 2, width: side, height: side)
             let radius = isCategory ? side / 2 : 10
@@ -83,6 +116,7 @@ final class GlyphItem: NSCollectionViewItem {
     }
 
     func configure(_ entry: Entry, selected: Bool) {
+        button.resetHover()
         button.title = entry.emoji
         button.setAccessibilityLabel(entry.name)
         button.toolTip = entry.name

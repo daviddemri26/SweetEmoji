@@ -1,4 +1,5 @@
 * text=auto
 *.sh text eol=lf
 *.png binary
+docs/appcast.xml -text
 Resources/catalog.json text eol=lf linguist-generated=true

@@ -47,6 +47,11 @@ struct ModelTests {
         recents.use("🤣")
         let expected = ["🤣"] + choices.suffix(20).reversed().filter { $0 != "🤣" }
         #expect(Recents(defaults: defaults).values == expected)
+        var preview = Recents(defaults: defaults, persist: false)
+        #expect(preview.values == expected)
+        preview.use("🍒")
+        #expect(preview.values.first == "🍒")
+        #expect(Recents(defaults: defaults).values == expected)
     }
 
     @Test func gridCrossesSectionsAndClampsIncompleteRows() {
