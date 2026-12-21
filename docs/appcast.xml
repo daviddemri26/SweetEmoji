@@ -1,0 +1,29 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>SweetEmoji</title>
+        <sparkle:bundleIdentifier>com.daviddemri.SweetEmoji</sparkle:bundleIdentifier>
+        <item>
+            <title>1.1.0</title>
+            <pubDate>Sun, 20 Dec 2026 20:09:27 -0800</pubDate>
+            <link>https://daviddemri26.github.io/SweetEmoji/</link>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# SweetEmoji 1.1.0
+
+- Click the smile in the menu bar to open or close the picker. Right-click or Control-click it and choose **Settings…** to change your shortcut, launch at login and update preferences.
+- The picker, category changes and hover highlights now fade in smoothly. SweetEmoji respects **Reduce Motion** in macOS.
+- SweetEmoji checks for updates daily while running. Click the macOS notification to review a new version. If you see a red dot on the smile, open **Settings…** and choose **View Update…**.
+- Check manually at any time, turn off daily checks or opt into automatic installation when SweetEmoji quits.
+
+**Upgrading from 1.0.0?** Quit SweetEmoji, open the DMG and drag SweetEmoji to Applications. Choose **Replace**, then reopen the app. Future updates can be installed directly from SweetEmoji.
+]]></description>
+            <enclosure url="https://github.com/daviddemri26/SweetEmoji/releases/download/v1.1.0/SweetEmoji-1.1.0.dmg" length="2053626" type="application/octet-stream" sparkle:edSignature="DTwCHEFMBmNrJEMmJmMJtUfe0gmd/yqRTb02jVIJF7NYAPbQ9turpGRV8ZEwt6McnvL1RsgD6jfuTbYuXSlyBQ=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: TxZCWXBnxIdJPWtJucrEfwiw3BiHI6OTqRQ1kVg/LBbL6Ngj2uu9nkgsKVInf7B/EEDZ0Jfm4QKDb9zy9lYHBA==
+length: 2110
+-->
